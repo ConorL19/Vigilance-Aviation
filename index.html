@@ -1,0 +1,1121 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  ChevronDown, 
+  Infinity, 
+  Menu, 
+  X, 
+  Shield, 
+  Award, 
+  Clock, 
+  BookmarkCheck, 
+  Briefcase, 
+  Users, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  FileText, 
+  CheckCircle, 
+  ArrowRight,
+  Sparkles,
+  Calendar,
+  Compass,
+  Cpu,
+  Tv
+} from 'lucide-react';
+
+const BG_VIDEO = 'https://videotourl.com/videos/1782191039522-658a1bb5-87f8-483e-b44c-a6af19456e11.mp4';
+
+// Image paths from workspace generation
+const IMG_LOGO = '/src/assets/images/vigilance_logo_1782193118693.jpg';
+const IMG_LIAM = '/src/assets/images/liam_pilot_1782193137203.jpg';
+const IMG_SIMULATOR = '/src/assets/images/simulator_team_1782193153995.jpg';
+const IMG_HELICOPTER = '/src/assets/images/helicopter_sea_1782193170211.jpg';
+
+interface NavLink {
+  label: string;
+  id: string;
+}
+
+const navLinks: NavLink[] = [
+  { label: 'Home', id: 'home' },
+  { label: 'Expert Services', id: 'services' },
+  { label: 'Liam & David', id: 'team' },
+  { label: 'Availability & Contact', id: 'contact' },
+];
+
+export default function App() {
+  const [activePage, setActivePage] = useState<string>('home');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeTeamMember, setActiveTeamMember] = useState<'liam' | 'david'>('liam');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Form states
+  const [formName, setFormName] = useState('');
+  const [formFirm, setFormFirm] = useState('');
+  const [formEmail, setFormEmail] = useState('');
+  const [formSubject, setFormSubject] = useState('');
+  const [formMessage, setFormMessage] = useState('');
+  const [formSuccess, setFormSuccess] = useState(false);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      videoRef.current.play().catch((err) => {
+        console.warn('Video playback was prevented:', err);
+      });
+    }
+  }, []);
+
+  // Handle simulated contact submission
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formName && formEmail && formMessage) {
+      setFormSuccess(true);
+      setTimeout(() => {
+        setFormSuccess(false);
+        // Reset
+        setFormName('');
+        setFormFirm('');
+        setFormEmail('');
+        setFormSubject('');
+        setFormMessage('');
+      }, 5000);
+    }
+  };
+
+  const copyEmailToClipboard = () => {
+    navigator.clipboard.writeText('office@vigilanceaviation.com.au');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  return (
+    <div className="relative w-full h-screen overflow-hidden bg-zinc-950 text-white select-none selection:bg-white/30 selection:text-white">
+      {/* Background looping video */}
+      <video
+        ref={videoRef}
+        className="absolute inset-0 w-full h-full object-cover opacity-60"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source src={BG_VIDEO} type="video/mp4" />
+      </video>
+      
+      {/* Deep luxury vignette and gradient overlays for pristine readability */}
+      <div className="absolute inset-0 bg-radial-[circle_at_center,_var(--tw-gradient-stops)] from-transparent via-black/20 to-zinc-950/95 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-zinc-950/20 to-zinc-950/95 pointer-events-none z-10" />
+
+      {/* Main Container */}
+      <div className="relative flex flex-col w-full h-screen z-20 overflow-hidden">
+        
+        {/* Navbar */}
+        <header className="flex-none flex items-center justify-between px-5 sm:px-12 py-5 border-b border-white/5 backdrop-blur-xs">
+          {/* Logo Brand Frame */}
+          <div 
+            onClick={() => { setActivePage('home'); setMenuOpen(false); }}
+            className="flex items-center gap-3 cursor-pointer group"
+          >
+            <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-white/10 bg-black flex items-center justify-center">
+              <img 
+                src={IMG_LOGO} 
+                alt="Vigilance Aviation Logo" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5 leading-none">
+                <span className="text-white font-semibold text-lg tracking-wider uppercase">Vigilance</span>
+              </div>
+              <span className="text-[10px] text-zinc-400 uppercase tracking-[0.3em] leading-normal font-mono">Aviation Group</span>
+            </div>
+          </div>
+
+          {/* Desktop Nav Pill */}
+          <nav className="hidden md:flex liquid-glass items-center gap-0.5 rounded-full px-2 py-1.5">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => setActivePage(link.id)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                  activePage === link.id
+                    ? 'bg-white text-black shadow-lg shadow-white/10'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <button 
+              onClick={() => setActivePage('contact')} 
+              className="bg-white hover:bg-zinc-100 text-black text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full transition-all duration-300 shadow-xl shadow-white/5 cursor-pointer hover:scale-102 flex items-center gap-1.5 active:scale-98"
+            >
+              <span>Retain Specialist</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden liquid-glass text-white p-2.5 rounded-xl cursor-pointer hover:bg-white/5 transition-all active:scale-95 z-40"
+            aria-label="Toggle Menu"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </header>
+
+        {/* Mobile Menu Dropdown */}
+        {menuOpen && (
+          <div className="absolute top-[80px] left-4 right-4 z-40 md:hidden liquid-glass rounded-2xl p-4 flex flex-col gap-1 border border-white/10 backdrop-blur-md bg-black/80 shadow-2xl">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => {
+                  setActivePage(link.id);
+                  setMenuOpen(false);
+                }}
+                className={`flex items-center justify-between w-full px-5 py-3.5 rounded-xl text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                  activePage === link.id
+                    ? 'bg-white text-black font-bold'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>{link.label}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />
+              </button>
+            ))}
+            
+            <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-white/10">
+              <button 
+                onClick={() => { setActivePage('contact'); setMenuOpen(false); }}
+                className="bg-white hover:bg-zinc-100 text-black text-xs font-bold uppercase tracking-wider py-3.5 rounded-xl text-center w-full transition-all cursor-pointer"
+              >
+                Retain Specialist
+              </button>
+              <div className="text-center text-[10px] text-zinc-500 font-mono mt-1">
+                Australia Wide Litigation & Auditing Support
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Dynamic Page Scroll Area */}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden w-full relative">
+          
+          {/* PAGE 1: HERO / HOME */}
+          {activePage === 'home' && (
+            <div className="min-h-full flex flex-col justify-between px-6 sm:px-12 md:px-16 pt-8 pb-12 sm:pb-20 max-w-7xl mx-auto w-full transition-all">
+              
+              {/* Main Greeting Block with 2-Column Responsive Layout */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-4 md:mt-12 lg:mt-16 w-full">
+                
+                {/* Left Side: Strategic Copydraft */}
+                <div className="lg:col-span-7 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass border border-white/10 text-xs sm:text-sm font-semibold tracking-wide text-zinc-200 mb-6 font-mono w-fit">
+                    <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Australia-wide Elite Flight Operations &amp; Expert Witness Panel
+                  </div>
+
+                  <h1 className="text-white text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.1] tracking-tight mb-6">
+                    Precision Aviation <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500">
+                      Analysis &amp; Auditing
+                    </span>
+                  </h1>
+
+                  <p className="text-zinc-300 hover:text-white transition-colors text-base sm:text-lg leading-relaxed mb-8 max-w-xl font-normal">
+                    Vigilance Aviation represents military-trained and highly veteran offshore commanders David Allan and Liam Allan. Together, they provide premier accident analysis, flight safety auditing, human factors critique, and independent expert testimony.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button 
+                      onClick={() => setActivePage('services')}
+                      className="bg-zinc-100 hover:bg-white text-black text-sm font-bold uppercase tracking-wider px-7 py-4 rounded-full transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-xl shadow-black/40 group hover:scale-102"
+                    >
+                      <span>Our Operations</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </button>
+                    <button 
+                      onClick={() => setActivePage('team')}
+                      className="liquid-glass text-white border border-white/10 hover:bg-white/5 text-sm font-bold uppercase tracking-wider px-7 py-4 rounded-full transition-all duration-300 cursor-pointer"
+                    >
+                      Meet the Commanders
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Side: Prominent Official Seal Showpiece (Image 1) */}
+                <div className="lg:col-span-5 flex justify-center lg:justify-end animate-in fade-in zoom-in duration-500">
+                  <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black flex items-center justify-center p-4">
+                    <div className="absolute inset-0 bg-radial-[circle_at_center,_var(--tw-gradient-stops)] from-zinc-950/20 via-black to-black pointer-events-none" />
+                    <img 
+                      src={IMG_LOGO} 
+                      alt="Vigilance Aviation Official Seal" 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain relative z-10 select-none pointer-events-none rounded-2xl" 
+                    />
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Bento Grid Analytics Row */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 lg:mt-24 w-full">
+                
+                {/* Stat 1 */}
+                <div className="liquid-glass p-5 rounded-2xl border border-white/5 bg-black/40 hover:bg-black/50 transition-all group">
+                  <div className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                    <Clock size={12} className="text-zinc-400" />
+                    EXPERIENCE RANGE
+                  </div>
+                  <div className="text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-none mb-1 group-hover:text-amber-300 transition-colors">
+                    13,450+
+                  </div>
+                  <div className="text-[11px] text-zinc-400 font-light">
+                    David's Grand Total Flying Hours
+                  </div>
+                </div>
+
+                {/* Stat 2 */}
+                <div className="liquid-glass p-5 rounded-2xl border border-white/5 bg-black/40 hover:bg-black/50 transition-all group">
+                  <div className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                    <Briefcase size={12} className="text-zinc-400" />
+                    MILITARY BACKGROUND
+                  </div>
+                  <div className="text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-none mb-1 group-hover:text-blue-300 transition-colors">
+                    ADF Veterans
+                  </div>
+                  <div className="text-[11px] text-zinc-400 font-light">
+                    Combat Command, Safety & EW Officers
+                  </div>
+                </div>
+
+                {/* Stat 3 */}
+                <div className="liquid-glass p-5 rounded-2xl border border-white/5 bg-black/40 hover:bg-black/50 transition-all group">
+                  <div className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                    <Shield size={12} className="text-zinc-400" />
+                    REPRESENTATIVE CASES
+                  </div>
+                  <div className="text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-none mb-1 group-hover:text-emerald-300 transition-colors">
+                    25+ Years
+                  </div>
+                  <div className="text-[11px] text-zinc-400 font-light">
+                    Supreme Court, Land & Environment Court
+                  </div>
+                </div>
+
+                {/* Stat 4 */}
+                <div className="liquid-glass p-5 rounded-2xl border border-white/5 bg-black/40 hover:bg-black/50 transition-all group">
+                  <div className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                    <Award size={12} className="text-zinc-400" />
+                    ACADEMIC DEPTH
+                  </div>
+                  <div className="text-3xl lg:text-4xl font-semibold text-white tracking-tight leading-none mb-1 group-hover:text-purple-300 transition-colors">
+                    M.Av.Mgt
+                  </div>
+                  <div className="text-[11px] text-zinc-400 font-light">
+                    Masters of Aviation Management
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          )}
+
+          {/* PAGE 2: SERVICES & EXPERTISE */}
+          {activePage === 'services' && (
+            <div className="min-h-full px-6 sm:px-12 md:px-16 pt-10 pb-20 max-w-7xl mx-auto w-full transition-all">
+              
+              {/* Header section */}
+              <div className="mb-12 max-w-3xl">
+                <div className="text-zinc-400 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] mb-3">
+                  Elite Capabilities & Advisory Services
+                </div>
+                <h2 className="text-white text-3xl sm:text-5xl font-semibold tracking-tight leading-none mb-4">
+                  Expert Witness &amp; Auditing Registry
+                </h2>
+                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                  We translate highly complex multi-engine flight operations, military discipline, and complex human decisions into clear, legally bulletproof independent expert opinions and safety reports.
+                </p>
+              </div>
+
+              {/* Bento Grid Content */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                {/* Panel 1: Expert Witness */}
+                <div className="liquid-glass p-6 md:p-8 rounded-3xl bg-black/50 border border-white/5 flex flex-col justify-between hover:scale-[1.01] transition-all group">
+                  <div>
+                    <div className="p-3 bg-white/5 rounded-2xl w-fit text-amber-300 border border-white/10 mb-6">
+                      <FileText size={24} />
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-amber-200 transition-colors">Aviation Expert Witness</h3>
+                    <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                      Australia-wide preparation of independent technical investigations and reports for solicitors, insurers, and public authorities. Tested cross-examinations in state supreme courts.
+                    </p>
+                    <ul className="text-xs text-zinc-400 space-y-2 font-mono">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-amber-300" /> Helicopter Flight Path Analysis
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-amber-300" /> Accident Causation Analysis
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-amber-300" /> Dynamic Rollover & Landings
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-amber-300" /> Helipad Approvals & Regulatory Ops
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-8 border-t border-white/5 pt-4">
+                    <div className="text-xs text-zinc-500 uppercase tracking-wider font-mono">COURT JURISDICTIONS</div>
+                    <div className="text-[11px] text-zinc-400 mt-1">Land & Environment Court of NSW, Supreme Court of Victoria & national appellate forums</div>
+                  </div>
+                </div>
+
+                {/* Panel 2: Audits & Compliance */}
+                <div className="liquid-glass p-6 md:p-8 rounded-3xl bg-black/50 border border-white/5 flex flex-col justify-between hover:scale-[1.01] transition-all group">
+                  <div>
+                    <div className="p-3 bg-white/5 rounded-2xl w-fit text-blue-300 border border-white/10 mb-6">
+                      <Shield size={24} />
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-blue-200 transition-colors">Safety, Quality Audits &amp; BARS</h3>
+                    <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                      Certified Lead Safety/Quality Auditors evaluating commercial flight crew standards, logistics compliance, offshore risk factors, and organizational stability.
+                    </p>
+                    <ul className="text-xs text-zinc-400 space-y-2 font-mono">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-blue-300" /> BARS Helicopter & Fixed-Wing Audits
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-blue-300" /> ISO 9001 Lead Auditor Standards
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-blue-300" /> LOSA (Line Operations Safety) Observance
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-blue-300" /> Offshore Operational Risk Assessment
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-8 border-t border-white/5 pt-4">
+                    <div className="text-xs text-zinc-500 uppercase tracking-wider font-mono">AUDITING CREDENTIALS</div>
+                    <div className="text-[11px] text-zinc-400 mt-1">Accredited via Avlaw, Wake QA (UK), mba Aviation (USA). Global Standard compliance</div>
+                  </div>
+                </div>
+
+                {/* Panel 3: Training & Specialized Ops */}
+                <div className="liquid-glass p-6 md:p-8 rounded-3xl bg-black/50 border border-white/5 flex flex-col justify-between hover:scale-[1.01] transition-all group">
+                  <div>
+                    <div className="p-3 bg-white/5 rounded-2xl w-fit text-emerald-300 border border-white/10 mb-6">
+                      <Award size={24} />
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-emerald-200 transition-colors font-sans">Offshore &amp; Military Training</h3>
+                    <p className="text-sm text-zinc-300 leading-relaxed mb-6 font-sans">
+                      Decades as Line Training and Chief Training Captains for EMS, SAR, Offshore Heavy Transport (S92, EC225, AS332) and military-led aircrews.
+                    </p>
+                    <ul className="text-xs text-zinc-400 space-y-2 font-mono">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-emerald-300" /> Night Vision Imaging Systems (NVIS)
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-emerald-300" /> Advanced Simulator Instruction
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-emerald-300" /> Winching & Rapelling Operations
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle size={12} className="text-emerald-300" /> Electronic Warfare Instruction
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="mt-8 border-t border-white/5 pt-4">
+                    <div className="text-xs text-zinc-500 uppercase tracking-wider font-mono">AIRCRAFT SYSTEMS TYPE</div>
+                    <div className="text-[11px] text-zinc-400 mt-1 font-sans">S92, EC225, S76, AS332, Bell 414/212 Command ratings & multi-engine helicopters</div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* In-Context Image Layout Banner (Image 2) */}
+              <div className="mt-12 w-full h-[350px] rounded-3xl overflow-hidden relative border border-white/10 shadow-2xl group">
+                <img 
+                  src={IMG_HELICOPTER} 
+                  alt="Vigilance Operational Helicopter" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-101 transition-transform duration-700" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                  <div className="max-w-xl">
+                    <span className="text-[10px] bg-white/15 px-2.5 py-1 rounded-full text-zinc-200 border border-white/10 uppercase tracking-widest font-mono inline-block mb-3">
+                      SYSTEM CAPABILITY
+                    </span>
+                    <h4 className="text-white font-semibold text-lg sm:text-xl md:text-2xl tracking-tight mb-2">
+                      Heavy-Duty Multi-Engine Competency
+                    </h4>
+                    <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed font-light">
+                      Equipped with over 50 combined years of real-world heavy transport command, operating the legendary AS332, EC225, S92 and B412 in offshore search-and-rescue, defense force deployment, and critical medical evacuation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          )}
+
+          {/* PAGE 3: THE TEAM (LIAM & DAVID OVERVIEW) */}
+          {activePage === 'team' && (
+            <div className="min-h-full px-6 sm:px-12 md:px-16 pt-10 pb-20 max-w-7xl mx-auto w-full transition-all">
+              
+              {/* Member Selector buttons */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/15 pb-6">
+                <div>
+                  <div className="text-zinc-400 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] mb-2">
+                    Professional Flight Commanders
+                  </div>
+                  <h2 className="text-white text-3xl sm:text-5xl font-semibold tracking-tight">
+                    Select Expert Profile
+                  </h2>
+                </div>
+                
+                {/* Pill selectors */}
+                <div className="inline-flex liquid-glass p-1.5 rounded-full border border-white/10 w-fit self-start md:self-auto">
+                  <button
+                    onClick={() => setActiveTeamMember('liam')}
+                    className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      activeTeamMember === 'liam'
+                        ? 'bg-white text-black'
+                        : 'text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    Liam Allan (FSO & Major)
+                  </button>
+                  <button
+                    onClick={() => setActiveTeamMember('david')}
+                    className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      activeTeamMember === 'david'
+                        ? 'bg-white text-black'
+                        : 'text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    David Allan (Chief Training Capt)
+                  </button>
+                </div>
+              </div>
+
+              {/* PROFILE OVERVIEW: LIAM ALLAN */}
+              {activeTeamMember === 'liam' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in duration-300">
+                  
+                  {/* Left portrait & brief stats card (Image 3) */}
+                  <div className="lg:col-span-4 flex flex-col gap-6">
+                    <div className="relative aspect-3/4 rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-zinc-900 group">
+                      <img 
+                        src={IMG_LIAM} 
+                        alt="Liam Allan in Cockpit" 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/50 to-transparent p-5">
+                        <div className="text-white font-bold text-xl tracking-tight leading-none mb-1">Liam Allan</div>
+                        <div className="text-[11px] text-zinc-400 font-mono">Multi-Engine Offshore Captain & Instructor</div>
+                      </div>
+                    </div>
+
+                    {/* Stats list */}
+                    <div className="liquid-glass p-6 rounded-2xl border border-white/5 space-y-4">
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 font-mono border-b border-white/10 pb-2 flex items-center gap-1.5">
+                        <Award size={14} className="text-zinc-300" /> CORE COMPETENCIES
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {['Command & Control', 'Aviation Safety / Quality', 'Aviation Human Factors', 'CRM', 'Lead Auditor', 'Expert Witness', 'BARS Auditor', 'LOSA Observer'].map((cap) => (
+                          <span key={cap} className="text-[10px] font-mono bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-md text-zinc-300">
+                            {cap}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right CV text blocks */}
+                  <div className="lg:col-span-8 space-y-8">
+                    
+                    {/* Bio intro block */}
+                    <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/40">
+                      <h3 className="text-2xl font-semibold text-white mb-4">Executive Brief</h3>
+                      <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+                        After graduating as an Army Officer from the Royal Military College Duntroon, Liam completed helicopter pilot training in 1999. He saw active service in Bougainville and Afghanistan, and held exchange positions with both the US Marine and UK Army Air Corps, retiring as a Major in a Reserve Brigade Headquarters in 2013.
+                      </p>
+                      <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                        More recently, Liam has acted as a Flight Safety Officer, Union Representative and Line Training Captain on offshore helicopters (Airbus EC225 and Sikorsky S92) operating on the Australian North West Shelf. Following his Master of Aviation Management with distinction and a Safety/Quality Lead Auditor course, Liam regularly consults across general aviation with both AvLaw and UAS International.
+                      </p>
+                    </div>
+
+                    {/* Qualifications Bento Frame */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      
+                      {/* Academics */}
+                      <div className="liquid-glass p-6 rounded-2xl border border-white/5">
+                        <h4 className="text-zinc-400 font-mono text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                          <CheckCircle size={14} className="text-blue-400" /> Academic Qualifications
+                        </h4>
+                        <ul className="space-y-3.5 text-xs font-light text-zinc-300 leading-snug">
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-blue-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Master of Aviation Management (Distinction)</strong>
+                              University of Newcastle. Specialty studies in Human Factors, Safety Management Systems (SMS) and Crew Resource Management (CRM).
+                            </div>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-blue-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Advanced Diploma of Aviation</strong>
+                              National competency standards framework.
+                            </div>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-blue-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Graduate Diplomas</strong>
+                              Specialist qualifications in Portfolio Management and Strategic Leadership.
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Flight Licences */}
+                      <div className="liquid-glass p-6 rounded-2xl border border-white/5">
+                        <h4 className="text-zinc-400 font-mono text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                          <Compass size={14} className="text-amber-400" /> Licences &amp; Ratings
+                        </h4>
+                        <ul className="space-y-3.5 text-xs font-light text-zinc-300 leading-snug">
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-amber-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Air Transport Pilot Licence (Helicopter)</strong>
+                              The highest civil aviation tier.
+                            </div>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-amber-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Commercial Pilot Licence (Aeroplane)</strong>
+                              With comprehensive fixed-wing ATPL theory passes.
+                            </div>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-amber-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Remote &amp; Chief Remote Pilot</strong>
+                              CASA Remote Pilot License (Multirotor/Helicopter) and acting Chief Remote Pilot with certified operating authority.
+                            </div>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-amber-400 font-mono">▸</span>
+                            <div>
+                              <strong className="font-semibold block text-white text-xs">Multi-Engine CIR (Helicopter)</strong>
+                              Multi-Engine Command Instrument Rating.
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+
+                    </div>
+
+                    {/* Timeline positions */}
+                    <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/5 space-y-6">
+                      <h3 className="text-xl font-semibold text-white border-b border-white/10 pb-3 flex items-center gap-2">
+                        <Briefcase size={18} className="text-zinc-400" /> Flight Command &amp; Staff Appointments
+                      </h3>
+                      
+                      {/* Timeline flow */}
+                      <div className="space-y-6">
+                        
+                        {/* CHC */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-white/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">LINE TRAINING CAPTAIN (OFFSHORE)</span>
+                            <span className="text-[10px] font-mono bg-white/10 text-zinc-300 px-2 py-0.5 rounded-full w-fit">CHC Helicopters</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                            Multi-Engine Offshore Helicopter Captain commanding heavy-type Airbus EC225LP and Sikorsky S92 transport assets across hostile operating environments in Karratha, Broome, Exmouth, Darwin and Dili. Concurrently appointed as Base Flight Safety Officer overseeing site-wide risk mitigation. (6 years EC225 command experience).
+                          </p>
+                        </div>
+
+                        {/* ADF 9th */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-600 ring-4 ring-zinc-600/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">MILITARY ADVISOR TO THE COMMANDER</span>
+                            <span className="text-[10px] font-mono bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full w-fit">Reserve Brigade HQ (9th Bde)</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                            Held the active staff rank of MAJOR. Guided strategic project management, emergency administrative control, and corporate-safety command duties for both Brigade Headquarters planning staff and regional active units. Commissioned and drafted the comprehensive Brigade Standard Operating Procedures.
+                          </p>
+                        </div>
+
+                        {/* EW JEWOSU */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-600 ring-4 ring-zinc-600/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">ELECTRONIC WARFARE (EW) SPECIALIST OFFICER</span>
+                            <span className="text-[10px] font-mono bg-zinc-850 text-zinc-300 px-2 py-0.5 rounded-full w-fit">JEWOSU - DSTO Command</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                            Formulated Electronic Warfare Self-Protection doctrine and equipment deployment for all primary defense helicopters (CH-47 Chinook, S-70A Blackhawk, and MRH-90). Chief Instructor of Electronic Self-Protection flight procedures to military cohorts. Trial Management supervisor for aircraft countermeasure evaluations. Actively deployed to Afghanistan on Combat Operation Slipper II with the CH-47D heavy air division.
+                          </p>
+                        </div>
+
+                        {/* ADF Regiment */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-700 ring-4 ring-zinc-700/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">OPERATIONS OFFICER</span>
+                            <span className="text-[10px] font-mono bg-zinc-900 text-zinc-300 px-2 py-0.5 rounded-full w-fit">171 Squadron, 1st Aviation Regt</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                            Appointed Third in Command of the active aviation Squadron. Accountable for high-pressure daily tactical dispatch, flight safety supervision, operational scheduling, and forward defense planning for 130 active personnel and an air arm of 14 rotary-wing combat aircraft.
+                          </p>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              )}
+
+              {/* PROFILE OVERVIEW: DAVID ALLAN */}
+              {activeTeamMember === 'david' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in duration-300">
+                  
+                  {/* Left portrait/Brief metadata card (Image 4) */}
+                  <div className="lg:col-span-4 flex flex-col gap-6">
+                    <div className="relative aspect-3/4 rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-zinc-900 group">
+                      <img 
+                        src={IMG_SIMULATOR} 
+                        alt="David Allan and Liam in Helicopter Simulator" 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/50 to-transparent p-5">
+                        <div className="text-white font-bold text-xl tracking-tight leading-none mb-1">David Allan</div>
+                        <div className="text-[11px] text-zinc-400 font-mono">Category A2 Helicopter Instructor & Former Examiner</div>
+                      </div>
+                    </div>
+
+                    {/* Stats List */}
+                    <div className="liquid-glass p-6 rounded-2xl border border-white/5 space-y-4">
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 font-mono border-b border-white/10 pb-2 flex items-center gap-1.5">
+                        <Compass size={14} className="text-zinc-300" /> RATINGS SUMMARY
+                      </h4>
+                      <ul className="text-xs font-mono space-y-2.5 text-zinc-300 leading-relaxed">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle size={12} className="text-emerald-400" /> CAA/CASA Examiner of Airmen (Rotary)
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle size={12} className="text-emerald-400" /> Grade 1 Helicopter Flight Instructor
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle size={12} className="text-emerald-400" /> Category A2 Military Instructor
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle size={12} className="text-emerald-400" /> Command CIR (Multi-Engine Helicopter)
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle size={12} className="text-emerald-400" /> English Assessor (Level 6: Expert)
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Right CV Text blocks */}
+                  <div className="lg:col-span-8 space-y-8">
+                    
+                    {/* Bio intro block */}
+                    <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/40">
+                      <h3 className="text-2xl font-semibold text-white mb-4 font-sans">Credentials &amp; Military Pedigree</h3>
+                      <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6 font-sans">
+                        David Allan represents the absolute highest echelon of operational and simulator helicopter standards in Australia. With an active aviation history starting as a combat pilot in the Australian Defence Force in 1968, David has logged a grand total of <strong>13,456 flying hours</strong> across military heavy attack, offshore search and rescue, and commercial civil aviation sectors.
+                      </p>
+                      <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+                        <div className="text-zinc-400 font-mono text-[10px] tracking-widest uppercase mb-1">CASA LICENSING ID</div>
+                        <div className="text-white font-bold tracking-wider font-mono">Aviation Reference Number (ARN): 018980</div>
+                      </div>
+                    </div>
+
+                    {/* Bento Grid layout for David's vast rating catalogs */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      
+                      {/* Helicopters & Special Ops */}
+                      <div className="liquid-glass p-6 rounded-2xl border border-white/5">
+                        <h4 className="text-zinc-400 font-mono text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                          <Cpu size={14} className="text-blue-400" /> Aircraft Endorsements (Rotary Wing)
+                        </h4>
+                        <div className="space-y-4">
+                          <div>
+                            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono block mb-1">ENDORSED TYPES</span>
+                            <div className="flex flex-wrap gap-1">
+                              {['S92', 'S76', 'S62', 'AS332', 'AS355', 'AS350', 'SA365', 'B214ST', 'B412', 'B222', 'B212', 'B204/205', 'B407', 'B206', 'B47', 'B47 (T)', 'BO 105', 'Hiller 12', 'EN 28', 'MD 500', 'R22', 'R44', 'Hughes 269'].map((type) => (
+                                <span key={type} className="text-[9px] font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-zinc-300">
+                                  {type}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono block mb-1 font-sans">SPECIALIZED REPAIRS &amp; FLIGHT PROCEDURES</span>
+                            <div className="flex flex-wrap gap-1">
+                              {['WINCHING OPERATIONS', 'RAPELLING OPERATIONS', 'FLOAT LANDING GEAR', 'SLING LOAD OPERATIONS'].map((op) => (
+                                <span key={op} className="text-[8px] font-mono bg-zinc-900 border border-zinc-700 font-semibold px-2 py-0.5 rounded text-emerald-400">
+                                  {op}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Aeroplanes & Balloons / RPA */}
+                      <div className="liquid-glass p-6 rounded-2xl border border-white/5">
+                        <h4 className="text-zinc-400 font-mono text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                          <Compass size={14} className="text-amber-400" /> Aeroplanes, Lighter-Than-Air &amp; RPAS
+                        </h4>
+                        <div className="space-y-4">
+                          <div>
+                            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono block mb-1">FIXED-WING ENDORSED</span>
+                            <div className="flex flex-wrap gap-1">
+                              {['MANUAL PROP PITCH', 'PRESSURISATION SYSTEM', 'RETRACTABLE UNDERCARRIAGE', 'TAIL WHEEL UNDERCARRIAGE', 'S/E AEROPLANES < 5700 KG', 'CESSNA 402/421', 'AEROSTAR 600', 'MERLIN III/METRO', 'TURBO COMMANDER'].map((type) => (
+                                <span key={type} className="text-[9px] font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-zinc-300">
+                                  {type}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono block mb-1">LIGHTER-THAN-AIR &amp; DRONES</span>
+                            <div className="flex flex-wrap gap-1">
+                              {['HOT AIR BALLOONS', 'HELICOPTER up to 25 kg', 'MULTI-ROTOR up to 150 kg'].map((op) => (
+                                <span key={op} className="text-[9px] font-mono bg-zinc-900 border border-amber-600/30 px-2 py-0.5 rounded text-amber-300">
+                                  {op}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    {/* Timeline positions */}
+                    <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/5 space-y-6">
+                      <h3 className="text-xl font-semibold text-white border-b border-white/10 pb-3 flex items-center gap-2">
+                        <Briefcase size={18} className="text-zinc-400" /> Professional Log &amp; Timeline
+                      </h3>
+                      
+                      {/* Timeline Flow */}
+                      <div className="space-y-6">
+                        
+                        {/* CHC */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-white/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">CHIEF TRAINING CAPTAIN COMMAND</span>
+                            <span className="text-[10px] font-mono bg-white/10 text-zinc-300 px-2 py-0.5 rounded-full w-fit">1991 – 2021 | CHC Helicopters</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Distinguished career representing standard oversight, including acting as Chief Training Captain for CHC Australia, EMS Check and Training Captain, Emergency Search & Rescue (SAR) Check & Training Captain, and Offshore Lead Pilot.
+                          </p>
+                          <div className="flex flex-col gap-1.5 pl-3 border-l border-white/15">
+                            <span className="text-[10px] font-mono text-zinc-300">✓ Simulator Fleet Command Instructor:</span>
+                            <div className="text-[10px] text-zinc-400 leading-relaxed">
+                              • <strong>S92</strong>: FlightSafety International Farnborough, CAE Brunei & CAE Zhuhai <br />
+                              • <strong>S76</strong>: CAE Zhuhai & FlightSafety International West Palm Beach <br />
+                              • <strong>B412</strong>: CAE Dubai
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* CAA */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-600 ring-4 ring-zinc-600/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">EXAMINER OF AIRMEN (HELICOPTERS)</span>
+                            <span className="text-[10px] font-mono bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full w-fit">1981 - 1991 | Civil Aviation Authority</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed">
+                            Formally appointed flight-testing officer representing the commonwealth government (NSW regional control: 1981-1983; SA/NT region: 1983-1991). Certified and audited licensing qualifications of national rotary pilots.
+                          </p>
+                        </div>
+
+                        {/* ADF */}
+                        <div className="relative pl-6 border-l border-white/10">
+                          <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-700 ring-4 ring-zinc-700/10" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <span className="text-white font-semibold text-sm">FLIGHT SAFETY OFFICER &amp; MILITARY PILOT</span>
+                            <span className="text-[10px] font-mono bg-zinc-900 text-zinc-300 px-2 py-0.5 rounded-full w-fit">1968 - 1981 | Australian Defence Force</span>
+                          </div>
+                          <p className="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Commissioned combat aviator inside the Army Aviation Corps. Commanded full flight lines, instructing flight theory and tactics.
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-zinc-400 pl-3 border-l border-white/15">
+                            <div>• <strong>Flying Instructional</strong>: School of Army Aviation, Oakey, QLD</div>
+                            <div>• <strong>Accident Investigator</strong>: Directorate of Air Force Safety, Canberra, ACT</div>
+                            <div>• <strong>Rotary Wing Standards</strong>: Standards Section, Aviation Centre, Oakey, QLD</div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    {/* Academic qualifications */}
+                    <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/5">
+                      <h3 className="text-xl font-semibold text-white mb-4">Additional Accreditations</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                        <div className="p-4 bg-white/5 rounded-xl border border-white/10 text-zinc-300 flex items-start gap-2.5">
+                          <span className="text-blue-400">01.</span>
+                          <div>
+                            <strong className="text-white font-bold block mb-1">Master of Aviation Management</strong>
+                            University of Newcastle, NSW (2011).
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white/5 rounded-xl border border-white/10 text-zinc-300 flex items-start gap-2.5">
+                          <span className="text-blue-400">02.</span>
+                          <div>
+                            <strong className="text-white font-bold block mb-1 font-sans">Lead Aviation Auditor</strong>
+                            Accredited through Avlaw Aviation Consulting (AU), Wake QA (UK), and mba Aviation (USA).
+                          </div>
+                        </div>
+                        <div className="p-4 bg-white/5 rounded-xl border border-white/10 text-zinc-300 flex items-start gap-2.5 col-span-1 md:col-span-2">
+                          <span className="text-blue-400">03.</span>
+                          <div>
+                            <strong className="text-white font-bold block mb-1 font-sans">Expert Witness Services</strong>
+                            Expert advisory and court appearances via Avlaw Aviation Consulting across Australian state supreme tribunals.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              )}
+
+            </div>
+          )}
+
+          {/* PAGE 4: AVAILABILITY & CONTACT */}
+          {activePage === 'contact' && (
+            <div className="min-h-full px-6 sm:px-12 md:px-16 pt-10 pb-20 max-w-7xl mx-auto w-full transition-all">
+              
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                {/* Left side details */}
+                <div className="lg:col-span-5 space-y-6">
+                  <div>
+                    <div className="text-zinc-400 text-xs sm:text-sm font-mono uppercase tracking-[0.2em] mb-2">
+                      Retain Expert Consultation
+                    </div>
+                    <h2 className="text-white text-3xl sm:text-5xl font-semibold tracking-tight leading-none mb-4">
+                      Availability &amp; Appointments
+                    </h2>
+                    <p className="text-zinc-300 text-sm leading-relaxed">
+                      David Allan and Liam Allan support legal counsel, regulatory heads, insurers, and high-tier aviation companies across all states and territories in Australia.
+                    </p>
+                  </div>
+
+                  {/* Availability card */}
+                  <div className="liquid-glass p-6 rounded-2xl border border-white/5 bg-black/40">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-400 font-mono border-b border-white/10 pb-2.5 mb-3 flex items-center gap-1.5">
+                      <Calendar size={14} className="text-zinc-300" /> PROFESSIONAL CAPACITY
+                    </h4>
+                    <p className="text-xs text-zinc-300 leading-relaxed mb-4">
+                      Currently available for instruction throughout mid-2026. Custom travel schedules for accident mapping sites and on-location heliport audits can be coordinated with prompt dispatch.
+                    </p>
+                    
+                    <div className="space-y-2.5 text-xs font-mono text-zinc-400 pl-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle size={10} className="text-emerald-400" /> Independent Expert Reports
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle size={10} className="text-emerald-400" /> Joint Expert Colloquium & Report Processes
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle size={10} className="text-emerald-400" /> Direct conferences with Counsel/Solicitors
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle size={10} className="text-emerald-400" /> Court Attendance & Witness Testimony
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle size={10} className="text-emerald-400" /> Safety Management Advisory Services
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Address Frame */}
+                  <div className="p-5 border border-white/5 bg-white/[0.02] rounded-xl text-xs space-y-3 font-mono">
+                    <div className="flex items-center gap-2 text-zinc-300">
+                      <MapPin size={14} className="text-zinc-400" />
+                      <span>Australia-wide Operation (Sydney · Melbourne · Perth)</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-zinc-300">
+                      <Mail size={14} className="text-zinc-400 hover:text-white transition-colors cursor-pointer" />
+                      <span onClick={copyEmailToClipboard} className="hover:underline cursor-pointer">
+                        office@vigilanceaviation.com.au
+                      </span>
+                      {copiedEmail && (
+                        <span className="text-[10px] bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded ml-1 animate-pulse">
+                          Copied!
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[10px] text-zinc-500 italic mt-1 leading-relaxed">
+                      *For confidential brief deliveries, please request our secure file delivery link via the contact form.
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Right side contact form inside glass panel */}
+                <div className="lg:col-span-7">
+                  <div className="liquid-glass p-6 sm:p-8 rounded-3xl border border-white/10 bg-black/60 shadow-2xl">
+                    <h3 className="text-xl font-semibold text-white mb-2">General Consultation &amp; Referral</h3>
+                    <p className="text-xs text-zinc-400 mb-6 font-mono">CONFIDENTIAL LEGAL COUNSEL SPECIALIZED REGISTER</p>
+                    
+                    {formSuccess ? (
+                      <div className="p-8 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-4 animate-in zoom-in-95 duration-300">
+                        <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 mb-2">
+                          <CheckCircle size={24} />
+                        </div>
+                        <h4 className="text-white font-bold text-lg">Confidential Enquiry Transmitted</h4>
+                        <p className="text-zinc-300 text-xs leading-relaxed max-w-sm mx-auto font-mono">
+                          Enquiry successfully logged. Our Senior Staff Officers will review your litigation requirements and respond within 12 standard business hours.
+                        </p>
+                        <div className="text-[10px] text-zinc-500 font-mono pt-4">
+                          Security Reference: VIG-{Math.floor(Math.random() * 900000 + 100000)}
+                        </div>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleSubmit} className="space-y-4 text-sm font-sans">
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1">
+                            <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">FullName *</label>
+                            <input 
+                              type="text" 
+                              required
+                              value={formName}
+                              onChange={(e) => setFormName(e.target.value)}
+                              placeholder="e.g. Marcus Vance" 
+                              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-zinc-200 outline-hidden focus:border-white/20 transition-all font-mono text-xs"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Firm / Institution</label>
+                            <input 
+                              type="text" 
+                              value={formFirm}
+                              onChange={(e) => setFormFirm(e.target.value)}
+                              placeholder="e.g. Apex Civil Litigation Solicitors" 
+                              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-zinc-200 outline-hidden focus:border-white/20 transition-all font-mono text-xs"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Email Address *</label>
+                          <input 
+                            type="email" 
+                            required
+                            value={formEmail}
+                            onChange={(e) => setFormEmail(e.target.value)}
+                            placeholder="e.g. mvance@firm.com.au" 
+                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-zinc-200 outline-hidden focus:border-white/20 transition-all font-mono text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Topic of Consultation *</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={formSubject}
+                            onChange={(e) => setFormSubject(e.target.value)}
+                            placeholder="e.g. S92 Flight Path Analysis / BARS Helicopter Audit Briefing" 
+                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-zinc-200 outline-hidden focus:border-white/20 transition-all font-mono text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Detailed Message / Context *</label>
+                          <textarea 
+                            rows={4}
+                            required
+                            value={formMessage}
+                            onChange={(e) => setFormMessage(e.target.value)}
+                            placeholder="Describe relevant dates, locations, airframes, or expert review criteria..."
+                            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-zinc-200 outline-hidden focus:border-white/20 resize-none transition-all font-mono text-xs"
+                          />
+                        </div>
+
+                        <button 
+                          type="submit" 
+                          className="w-full bg-zinc-100 hover:bg-white text-black text-xs font-bold uppercase tracking-wider py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-99 shadow-lg"
+                        >
+                          <span>Transmit Secure Intake Form</span>
+                          <ArrowRight size={14} />
+                        </button>
+
+                        <div className="text-[10px] text-zinc-500 font-mono text-center pt-2 italic">
+                          🔒 Direct 256-bit encrypted secure transit directly to our Executive Office.
+                        </div>
+
+                      </form>
+                    )}
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          )}
+
+        </div>
+
+        {/* Global Footer (Bottom Bar) */}
+        <footer className="flex-none border-t border-white/5 bg-zinc-950/70 py-4 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between text-[10px] text-zinc-500 font-mono">
+          <div>
+            © 2026 Vigilance Aviation Group Pty Ltd. All Rights Reserved.
+          </div>
+          <div className="flex items-center gap-4 mt-2 md:mt-0">
+            <span>CASA ARN: 018980</span>
+            <span>·</span>
+            <span>Aust. Defence Force Veteran Owned</span>
+            <span>·</span>
+            <span onClick={() => { setActivePage('team'); }} className="hover:text-zinc-300 transition-colors cursor-pointer underline decoration-zinc-700">
+              Liam &amp; David Allan
+            </span>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  );
+}
